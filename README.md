@@ -1,7 +1,6 @@
 # Operação Temporal – Central de Despacho da Rede Elétrica
 
-Projeto em C (gcc, `-Wall -Wextra`, sem erros nem avisos), sem nenhuma biblioteca pronta de
-estruturas de dados. Todos os dados são **fictícios**.
+Projeto final de AED 1 em C (gcc, `-Wall -Wextra`).
 
 ## Compilar e executar
 
@@ -119,14 +118,6 @@ cancelados, por tipo) são varreduras O(n) do histórico — implementamos as qu
 9. **Listagens grandes** (`inst_sem_energia`, `inst_tipo`, `chamado_pend`) mostram 20 itens por padrão
    (aceitam um limite; `0` = todos) para não despejar milhões de linhas.
 10. O histórico mantém o cursor da página atual; novos chamados são anexados ao fim sem mexer nele.
-
-## Dúvidas para levar ao professor
-
-(Preencher com as respostas na entrega. Entre parênteses, a suposição que adotamos.)
-
-* O tipo de equipe pode ser flexível (linha viva atender chamado de rede quando não há equipe de rede)?
-  (Não: correspondência estrita.)
-* Um chamado já despachado pode ser cancelado? (Não: só encerrado.)
 * Ao ligar novamente com informação mais grave, a urgência do chamado existente pode subir?
   (Sim.)
 * Chamado “falta de energia” em serviço essencial deve mesmo ser urgência 2 e o de fio caído, 1,
