@@ -9,7 +9,7 @@ make                 # gera ./central e ./gerador
 make demo            # roda exemplo.txt (cenário pequeno, escrito à mão)
 make teste           # gera 2.000 instalações/6 equipes/300 ligações e executa
 make estresse        # 2 milhões de instalações, 50 equipes, 200 mil ligações
-make memcheck        # valgrind (se instalado)
+make memcheck        # valgrind
 make clean
 ```
 
