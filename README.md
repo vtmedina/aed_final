@@ -92,35 +92,3 @@ cancelados, por tipo) são varreduras O(n) do histórico — implementamos as qu
 * `qsort` é usado apenas para **ordenar uma cópia de ponteiros** ao listar os pendentes; não é
   uma estrutura de dados.
 * Desempenho medido: 2.000.000 de instalações + 200.000 ligações em ~1,4 s (`make estresse`).
-
-## Decisões onde o enunciado não define o comportamento
-
-1. **Urgência 1 = fio caído**, mesmo em serviço essencial (a regra 1 vence a 2). Urgência 2 = tipo
-   de instalação “serviço essencial”; urgência 3 = demais.
-2. **Tipo de equipe exigido:** fio caído → *linha viva*; poste, transformador e falta de energia →
-   *rede*. Correspondência estrita (linha viva não cobre chamados de rede).
-3. **Falta de equipe não trava ninguém:** como cada tipo de chamado exige um tipo de equipe, a Central
-   mantém dois heaps. `despachar` escolhe o mais urgente **entre os chamados cujo tipo de equipe tem
-   alguém livre**. Se não houver nenhum, a central avisa e os chamados permanecem na fila. Assim,
-   faltar equipe de linha viva não deixa o hospital esperando com equipes de rede ociosas.
-   O “próximo chamado” (`chamado_proximo`) continua sendo o globalmente mais urgente.
-4. **Chamado duplicado:** se a instalação já tem chamado ativo (aberto ou em atendimento), nenhum
-   chamado novo é criado e o cliente é informado. Se o chamado ainda está aberto e a nova ligação traz
-   informação mais grave (ex.: “falta” → “fio caído”), a urgência é **elevada**, mantendo o nº de
-   chegada original.
-5. **Status da instalação:** é sempre controlado pelos chamados (nasce “Com energia”; `inst_upd` altera
-   só titular e tipo). Isso mantém a regra “sem energia ⇔ há chamado ativo”.
-6. **Remover instalação com chamado ativo é recusado.** Chamados guardam apenas a UC, então o histórico
-   continua válido mesmo depois de a instalação ser removida.
-7. **Cancelar** só vale para chamado ainda *aberto* (na Central). Um chamado já em atendimento é
-   encerrado pela equipe (`encerrar`). O cancelamento é feito pela UC do cliente.
-8. **Equipe nova** entra no fim da fila de disponíveis na ordem de cadastro. Nomes de equipe são únicos.
-9. **Listagens grandes** (`inst_sem_energia`, `inst_tipo`, `chamado_pend`) mostram 20 itens por padrão
-   (aceitam um limite; `0` = todos) para não despejar milhões de linhas.
-10. O histórico mantém o cursor da página atual; novos chamados são anexados ao fim sem mexer nele.
-* Ao ligar novamente com informação mais grave, a urgência do chamado existente pode subir?
-  (Sim.)
-* Chamado “falta de energia” em serviço essencial deve mesmo ser urgência 2 e o de fio caído, 1,
-  independentemente da instalação? (Sim.)
-* Despachar pode “pular” o chamado do topo quando falta equipe do tipo dele? (Sim, para o próximo
-  mais urgente que tenha equipe.)
