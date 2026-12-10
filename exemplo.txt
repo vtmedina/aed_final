@@ -1,0 +1,41 @@
+# Demonstração das regras principais (dados fictícios)
+inst_add 1001 residencial "Ana Silva"
+inst_add 1002 essencial "Hospital Fictício Central"
+inst_add 1003 comercial "Padaria do Bruno"
+inst_add 1004 residencial "Carla Souza"
+inst_add 1005 residencial "Diego Lima"
+inst_add 1001 comercial "UC repetida (deve dar erro)"
+equipe_add "Equipe 01" linha_viva
+equipe_add "Equipe 02" rede
+equipe_add "Equipe 03" rede
+# Ordem de chegada: 1001 (urg 3), 1002 (urg 2), 1003 (urg 3), 1004 fio caído (urg 1)
+chamado_abrir 1001 falta
+chamado_abrir 1002 falta
+chamado_abrir 1003 poste
+chamado_abrir 1004 fio
+# Cliente liga de novo: não duplica
+chamado_abrir 1001 falta
+# Nova ligação traz informação mais grave: eleva a urgência
+chamado_abrir 1003 fio
+chamado_pend
+inst_sem_energia
+inst_contar_sem_energia
+chamado_cancelar 1001
+despachar
+despachar
+despachar
+despachar
+# Sem equipe de linha viva disponível: a central continua funcionando
+equipe_atend
+equipe_da_inst 1002
+encerrar "Equipe 01"
+despachar
+encerrar "Equipe 02"
+encerrar "Equipe 03"
+hist_ver
+cons_cancelados
+cons_equipe "Equipe 02"
+cons_inst 1001
+cons_tipo fio
+equipe_disp
+resumo
